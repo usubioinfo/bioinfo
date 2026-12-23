@@ -1,5 +1,5 @@
 {% from "components/home-paper.njk" import paperWrapper %}
-{% from "pages/publications/_data.njk" import pub2025 %}
+{% from "pages/publications/_data.njk" import pub2026 %}
 
 <div class="container py-4 px-5">
   <div class="row justify-content-center">
@@ -30,7 +30,7 @@
       </div>
       <aside class="col-12 col-lg-7 px-5">
           <div class="paper_cut">
-            {% for paper in pub2025 %}
+            {% for paper in pub2026 | selectattr("doiLink") %}
                 {% if (loop.index <= 3) %}
                     {{ paperWrapper(paper) }}
                 {% endif %}

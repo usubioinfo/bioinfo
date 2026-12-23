@@ -1,19 +1,17 @@
 {% macro paperWrapper(paper) %}
-<div class="pub-item with-icon">
+{# content is "Title. <em>Journal</em> volume: pages" #}
+{% set parts = paper.content.split('. <em>') %}
+<div class="pub-item with-icon home-paper">
     <div class="elem-wrapper">
         <i class="ion-ios-paper-outline"></i>
     </div>
     <div class="content-wrapper">
-        <h3 class="title mb_0">{{paper.authors | safe}} {{paper.year}}.</h3>
-        <div class="slc_des">
-            <div class="authr">{{paper.content | safe}} {{paper.year}}.
-            </div>
+        <h3 class="title">{{ parts[0] | safe }}</h3>
+        <div class="home-paper-authors">{{ paper.authors | shortAuthors | safe }}</div>
+        <div class="home-paper-journal">
+            {% if parts.length > 1 %}<em>{{ parts.slice(1).join('. <em>') | replace(r/\.$/, '') | safe }}, {% endif %}{{ paper.year }}
         </div>
-        <div class="description">
-            <a class="link-with-icon" href={{paper.doiLink | safe}}
-            target="_blank" aria-label="{{paper.doiLink}} on DOI."><i class="ion-ios-browsers-outline"></i></a>{{paper.doiTitle}}
-            <!-- <i style="font-style: normal;" class="pull-right"> PMCID:<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6826667/" target="_blank"> PMC6826667</a></i> -->
-        </div>
+        <a class="kbl-link" href="{{ paper.doiLink }}" target="_blank" rel="noopener noreferrer">{{ paper.doiTitle }}</a>
     </div>
 </div>
 {% endmacro %}

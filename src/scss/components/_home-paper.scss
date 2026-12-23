@@ -1,0 +1,17 @@
+.home-paper {
+  margin-bottom: 28px;
+
+  .title {
+    line-height: 1.4;
+    font-weight: var(--font-weight-heavy)!important;
+  }
+
+  .home-paper-authors {
+    margin-bottom: 4px;
+    color: var(--color-text-ghost);
+  }
+
+  .home-paper-journal {
+    margin-bottom: 4px;
+  }
+}

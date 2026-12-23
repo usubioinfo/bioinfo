@@ -1,0 +1,99 @@
+.contact-page {
+  .contact-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  label {
+    margin-top: 6px;
+    font-weight: var(--font-weight-medium);
+  }
+
+  .kbl-form {
+    margin-top: 4px!important;
+  }
+}
+
+.join-section {
+  margin-top: 64px;
+}
+
+.join-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px;
+  border: 1px solid var(--color-border-gray);
+  border-top: 3px solid var(--color-primary);
+  border-radius: var(--border-radius);
+  background: #fff;
+
+  h6 {
+    font-weight: var(--font-weight-heavy);
+  }
+
+  ul {
+    margin-bottom: 24px;
+    padding-left: 18px;
+    list-style: disc;
+  }
+
+  li {
+    margin-bottom: 4px;
+    line-height: 1.6;
+  }
+
+  // Keeps the three buttons on one line
+  .btn {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+}
+
+.contact-panel {
+  margin-top: 56px;
+  border: 1px solid var(--color-border-gray);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  background: #fff;
+  // Stops the fixed header from covering the form when a link jumps to it
+  scroll-margin-top: 140px;
+}
+
+.contact-panel-form {
+  padding: 32px;
+}
+
+.contact-panel-map {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--color-border-gray);
+  background: #f8f9fa;
+
+  iframe {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 320px;
+    border: 0;
+  }
+}
+
+.contact-panel-address {
+  padding: 32px 32px 20px;
+}
+
+@media (max-width: 991px) {
+  .contact-panel-form {
+    padding: 24px 20px;
+  }
+
+  .contact-panel-map {
+    border-left: 0;
+    border-top: 1px solid var(--color-border-gray);
+  }
+
+  .contact-panel-address {
+    padding: 24px 20px 16px;
+  }
+}

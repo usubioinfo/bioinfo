@@ -42,6 +42,30 @@ nunEnv.addGlobal(`RaikouServer`, raikouServer);
 
 nunEnv.addExtension('SetAsyncExtension', new SetAsyncExtension());
 
+// Shortens a long author list for the home page: first three authors, Dr. Kaundal, and the last author.
+// The Publications page always shows the full list.
+nunEnv.addFilter('shortAuthors', (authors, max = 6) => {
+  const plain = (text) => text.replace(/<[^>]+>/g, '').replace(/[*^$\s]/g, '');
+  const parts = authors.trim().split(/,?\s+and\s+|,\s*/).filter(Boolean);
+
+  // "Kaundal, R." splits into surname + initials, so join those pairs back together
+  let names = parts;
+  if (parts.length > 1 && /^([A-Z]\.?-?)+$/.test(plain(parts[1]))) {
+    names = [];
+    for (let i = 0; i < parts.length; i += 2) {
+      names.push(parts.slice(i, i + 2).join(', '));
+    }
+  }
+
+  if (names.length <= max) return authors;
+
+  const last = names.length - 1;
+  const pi = names.findIndex((name) => name.includes('Kaundal'));
+  const keep = [...new Set([0, 1, 2, pi, last])].filter((i) => i >= 0).sort((a, b) => a - b);
+
+  return keep.map((i, n) => (n > 0 && i - keep[n - 1] > 1 ? '&hellip; ' : '') + names[i]).join(', ');
+});
+
 app.use(cors());
 
 // Images can be retrieved with http://url/biotec/image/:imagename
