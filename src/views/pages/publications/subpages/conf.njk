@@ -1,4 +1,5 @@
 {% from 'components/conf-card.njk' import confCard %}
+{% from './dates/26-28.njk' import pub2026 %}
 {% from './dates/23-25.njk' import pub2023, pub2024, pub2025 %}
 {% from './dates/20-22.njk' import pub2022, pub2021, pub2020 %}
 {% from './dates/17-19.njk' import pub2019, pub2018, pub2017 %}
@@ -9,6 +10,12 @@
 
 <!-- I'm sorry :( I'll fix this later (I'm not going to fix this) -->
 {% set conferences = [
+  {
+    range: '2026-2028',
+    confs: [
+      { range: '2026-2028', conf: pub2026, year: '2026' }
+    ]
+  },
   {
     range: '2023-2025',
     confs: [
@@ -69,6 +76,7 @@
 <article class="container">
 
   <section class="row justify-content-center">
+    {{ confSelector("2026-2028") }}
     {{ confSelector("2023-2025") }}
     {{ confSelector("2020-2022") }}
     {{ confSelector("2017-2019") }}

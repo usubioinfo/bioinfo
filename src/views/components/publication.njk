@@ -1,3 +1,13 @@
+{% macro pubLink(label, href, text) %}
+  <div>{{ label }}: <a class="kbl-link" target="_blank" rel="noreferrer noopener" href="{{ href }}">{{ text }}<sup> <i class="fas fa-external-link-alt"></i></sup></a></div>
+{% endmacro %}
+
+{% macro pubLinks(article) %}
+  {% if article.doiTitle.length %}{{ pubLink('DOI', article.doiLink, article.doiTitle) }}{% endif %}
+  {% if article.pmcid %}{{ pubLink('PMCID', 'https://pmc.ncbi.nlm.nih.gov/articles/' + article.pmcid + '/', article.pmcid) }}{% endif %}
+  {% if article.pmid %}{{ pubLink('PMID', 'https://pubmed.ncbi.nlm.nih.gov/' + article.pmid + '/', article.pmid) }}{% endif %}
+{% endmacro %}
+
 {% macro publication(article) %}
   <article class="row py-2 publication d-none d-lg-flex">
     <section class="col-3">
@@ -6,36 +16,34 @@
       </p>
     </section>
 
-    <section class="col-6">
+    <section class="col">
       <p class="kbl-text">
         {{ article.content | safe }}
-      <p>
+      </p>
     </section>
 
-    <section class="col-3">
-      <span class="kbl-text">
-        {% if article.doiTitle.length %}
-          <a class="kbl-link" target="_blank" href="{{ article.doiLink }}" aria-label="{{ article.doiTitle }}">
-            {{ article.doiTitle }}<sup> <i class="fas fa-external-link-alt"></i></sup>
-          </a>
-        {% endif %}
-      </span>
+    <!-- Fixed width so the links line up and never wrap -->
+    <section class="col-auto">
+      <div class="kbl-text text-nowrap" style="width: 310px">
+        {{ pubLinks(article) }}
+      </div>
     </section>
   </article>
 
   <article class="row justify-content-center py-4 d-lg-none">
     <div class="col-11 col-sm-8">
-      <a class="d-block" href="{{ article.doiLink }}" target="_blank" rel="noreferrer noopener" aria-label="{{ article.doiTitle }}">
-        <div class="row justify-content-center publication-mob kbl-card">
+      <div class="row justify-content-center publication-mob kbl-card">
 
-          <section class="col px-3 py-1">
-            <p class="kbl-text">
-              {{ article.content | safe }}
-            <p>
-          </section>
+        <section class="col px-3 py-1">
+          <p class="kbl-text">
+            {{ article.content | safe }}
+          </p>
+          <div class="kbl-text text-break mb-2">
+            {{ pubLinks(article) }}
+          </div>
+        </section>
 
-        </div>
-      </a>
+      </div>
     </div>
   </article>
 {% endmacro %}

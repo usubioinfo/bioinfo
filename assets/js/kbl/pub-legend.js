@@ -13,7 +13,7 @@
     'italic': 'Undergraduate student'
   }
 
-  let selectedText = 'dollar';
+  let selectedText = 'asterisk';
   pubTextEl.textContent = textDict[selectedText];
 
   for (let button of pubButtons) {

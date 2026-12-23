@@ -1,4 +1,5 @@
 <div class="row justify-content-center">
+  {{ pubSelector("2026-2028") }}
   {{ pubSelector("2023-2025") }}
   {{ pubSelector("2020-2022") }}
   {{ pubSelector("2017-2019") }}
@@ -8,7 +9,20 @@
   {{ pubSelector("2005-2007") }}
 </div>
 
-<article class="pub-group" id="pub-2023">
+<article class="pub-group" id="pub-2026">
+  <section class="py-4">
+    <div class="kbl-header-bar py-2 text-center mb-2">
+      <h4 class="kbl-heading my-auto">2026</h4>
+    </div>
+    <div class="pub-container">
+      {% for article in pub2026 %}
+        {{ publication(article) }}
+      {% endfor %}
+    </div>
+  </section>
+</article>
+
+<article class="pub-group d-none" id="pub-2023">
   <section class="py-4">
     <div class="kbl-header-bar py-2 text-center mb-2">
       <h4 class="kbl-heading my-auto">2025</h4>
