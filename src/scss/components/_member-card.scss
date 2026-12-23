@@ -166,22 +166,27 @@
 
 // Where an alumnus works now
 .kbl-member-now {
-  margin-top: 8px;
-  padding-left: 10px;
-  border-left: 3px solid var(--color-primary);
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #f9f2f4;
   color: var(--color-text-main);
-  font-size: 92%;
-  line-height: 1.45;
+  font-size: 90%;
+  line-height: 1.35;
+
+  span, b {
+    display: block;
+  }
+
+  span {
+    color: var(--color-primary);
+    font-size: 82%;
+    font-weight: var(--font-weight-medium);
+  }
 
   b {
     font-weight: var(--font-weight-heavy);
   }
-}
-
-.kbl-member-now-label {
-  color: var(--color-primary);
-  font-size: 85%;
-  font-weight: var(--font-weight-heavy);
 }
 
 // Sits above the clickable card, so the icons open their own links
@@ -191,6 +196,26 @@
   align-self: flex-start;
   margin-top: auto;
   padding-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  line-height: 1;
+
+  // Small enough for eight icons on one line
+
+  a {
+    margin: 0;
+  }
+
+  i {
+    margin: 0;
+    font-size: 21px!important;
+  }
+
+  i.fa-laptop.fas {
+    font-size: 17px!important;
+  }
 }
 
 .kbl-member-motif {
