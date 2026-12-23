@@ -5,22 +5,21 @@
 {% endmacro %}
 
 {% macro footerEvent(title, date, link) %}
-  <div class="my-3">
+  <div class="mb-3">
     <a href="{{ link }}" target="_blank" rel="noopener noreferrer" class="footer-link thicc">
       {{ title }}
     </a>
-    <div class="kbl-text soft">{{ date }}</div>
+    <div class="footer-date">{{ date }}</div>
   </div>
 {% endmacro %}
 
-<footer class="w-100 py-5 mt-5 bg-light text-dark">
+<footer class="site-footer w-100 pt-5 mt-5">
   <div class="container">
     
-    <!-- Flex container to align all sections to the left -->
-    <div class="d-flex flex-wrap justify-content-start gap-4">
+    <div class="row gy-4">
 
       <!-- Logo & Contact -->
-      <section class="footer-section" style="min-width: 220px; max-width: 250px;">
+      <section class="footer-section col-12 col-md-6 col-lg-3">
         <a href="/">
           <img
             src="{{ RaikouServer }}/image/bioinfo/bioinfo_logoaa.png"
@@ -46,7 +45,7 @@
       </section>
 
       <!-- Affiliations -->
-      <section class="footer-section" style="min-width: 180px;">
+      <section class="footer-section col-12 col-md-6 col-lg-3">
         <h5 class="text-uppercase small mb-3">Affiliations</h5>
         <ul class="list-unstyled small">
           <li><strong>College of Agriculture & Natural Resources</strong></li>
@@ -58,7 +57,7 @@
       </section>
 
       <!-- People -->
-      <section class="footer-section" style="min-width: 180px;">
+      <section class="footer-section col-6 col-md-3 col-lg-auto">
         <h5 class="text-uppercase small mb-3">People</h5>
         <ul class="list-unstyled small">
           <li><a href="people/rakesh" target="_blank" rel="noopener noreferrer" class="footer-link">Dr. Kaundal</a></li>
@@ -68,7 +67,7 @@
       </section>
 
       <!-- Publications -->
-      <section class="footer-section" style="min-width: 180px;">
+      <section class="footer-section col-6 col-md-3 col-lg-auto">
         <h5 class="text-uppercase small mb-3">Publications</h5>
         <ul class="list-unstyled small">
           <li><a href="publications" target="_blank" rel="noopener noreferrer" class="footer-link">Journal Articles</a></li>
@@ -78,7 +77,7 @@
       </section>
 
       <!-- Latest Events -->
-      <section class="footer-section" style="min-width: 220px; max-width: 250px;">
+      <section class="footer-section col-12 col-md-6 col-lg">
         <h5 class="text-uppercase small mb-3">Latest Events</h5>
         {% from 'pages/events/data.njk' import latest %}
         {{ footerEventsGenerator(latest) }}
@@ -88,14 +87,16 @@
   </div>
 
   <!-- Bottom Footer -->
-  <div class="container py-3 mt-4 border-top">
+  <div class="footer-strip mt-4">
+    <div class="container py-3">
     <div class="row">
       <div class="col-12 col-sm-6 text-center text-sm-start small">
         © 2026 - <a href="/" class="footer-link">KAABiL Lab</a>
       </div>
       <div class="col-12 col-sm-6 text-center text-sm-end small">
-        🧬 Developed & managed by <a href="people/our-team" class="footer-link">Kaundal Research Group</a>
+        Developed & managed by <a href="people/our-team" class="footer-link">Kaundal Research Group</a>
       </div>
+    </div>
     </div>
   </div>
 </footer>

@@ -20,10 +20,10 @@
 
 {% macro eventsGenerator(events,year,yearID,routerEventsYearRange) %}
   <section class="{{ activeCheck(year, routerEventsYearRange) }}" id={{yearID}}>
-    <h4 class="kbl-heading text-center">{{year}}</h4>
-    <div class="row justify-content-center">
+    <h4 class="kbl-heading events-year-title">{{year}}</h4>
+    <div class="row gy-4">
           {% for event in events%}
-      <div class="col-sm-6">
+      <div class="col-sm-6 col-lg-4">
         {{ eventLink(event) }}
       </div>
           {% endfor %}

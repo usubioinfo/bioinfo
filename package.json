@@ -7,7 +7,7 @@
     "start": "run-p -r dev-scss dev-js",
     "build-task:scss-compile": "node-sass --source-map true --output-style compressed src/scss -o assets/kbl-css",
     "build-task:autoprefixer": "postcss assets/kbl-css/*.css --use autoprefixer -d assets/kbl-css",
-    "sass:build": "npm-run-all -p build-task:*",
+    "sass:build": "npm-run-all -s build-task:scss-compile build-task:autoprefixer",
     "sass:watch": "chokidar 'src/**/*.scss' -c 'npm run sass:build'",
     "sass:importer": "node src/importer.js",
     "dev-scss": "npm-run-all -p sass:*",

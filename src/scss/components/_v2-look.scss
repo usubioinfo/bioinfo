@@ -1,0 +1,336 @@
+// Light restyle based on the version 2 site: thin borders instead of gray boxes and shadows,
+// maroon section underlines, soft tints on the Tools page and a navy footer.
+// Appearance only. Nothing here is needed for the pages to work.
+
+$line: #e2e2e2;
+$navy: #0f2439;
+$navy-text: #1d3557;
+$navy-soft: #5b6b80;
+
+@mixin panel {
+  background: #fff;
+  border: 1px solid $line;
+  border-radius: var(--border-radius);
+  box-shadow: none;
+}
+
+@mixin side-title($color) {
+  padding-left: 12px;
+  border-left: 4px solid $color;
+  text-align: left!important;
+}
+
+// ---------- Home ----------
+.gray-bg {
+  @include panel;
+  background: #fff!important;
+
+  h5.kbl-heading {
+    margin-bottom: 4px;
+    border-bottom: 2px solid var(--color-primary);
+  }
+}
+
+.home-news-item + .home-news-item {
+  border-top: 1px solid $line;
+}
+
+.research-fact {
+  background: linear-gradient(110deg, #8f1539 0%, #a01440 45%, #5e0e27 100%);
+
+  h2 {
+    font-weight: var(--font-weight-heavy);
+  }
+
+  h6 {
+    margin-bottom: 0;
+    font-size: 85%;
+    letter-spacing: 1px;
+  }
+
+  .col-4 + .col-4 {
+    border-left: 1px solid rgba(255, 255, 255, .3);
+  }
+}
+
+// ---------- People ----------
+.kbl-person-card {
+  @include panel;
+}
+
+// ---------- Publications ----------
+@media (min-width: 992px) {
+  .pub-container {
+    border: 1px solid $line;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+  }
+
+  .publication.row {
+    margin: 0;
+    padding: 14px 6px!important;
+    border-top: 1px solid $line;
+
+    &:first-child {
+      border-top: 0;
+    }
+
+    // every paper is followed by its hidden phone version, so this is every second paper
+    &:nth-child(4n+3) {
+      background: #f7f7f6;
+    }
+
+    p {
+      margin-bottom: 0;
+    }
+
+    .authors {
+      font-size: 90%;
+      line-height: 1.6;
+    }
+
+    // long DOIs wrap instead of being cut off
+    .kbl-link {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+  }
+}
+
+.kbl-conf-card {
+  @include panel;
+
+  .conf-card-img {
+    width: 180px;
+    height: 100%;
+    min-height: 170px;
+  }
+
+  .year-banner {
+    font-size: 115%;
+  }
+
+  .year-banner.date {
+    top: 68%;
+    font-size: 90%;
+  }
+
+  .conf-location {
+    margin-bottom: 10px!important;
+  }
+}
+
+// ---------- Events ----------
+.events-years {
+  border-bottom: 1px solid $line;
+
+  .kbl-date-selector {
+    display: inline-block;
+    padding: 6px 4px 8px;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    background: none!important;
+    text-decoration: none;
+
+    &:hover:not(.active) {
+      border-color: $line;
+      color: var(--color-text-main)!important;
+    }
+
+    &.active {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+  }
+}
+
+.events-year-title {
+  @include side-title(var(--color-primary));
+  margin-bottom: 20px;
+}
+
+.kbl-event-link {
+  @include panel;
+  height: 100%;
+  margin: 0!important;
+  overflow: hidden;
+  transition: var(--time-mid);
+
+  .img-container {
+    height: 230px;
+    border: 0;
+    border-radius: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .infotainer {
+    padding-top: 12px!important;
+    padding-bottom: 14px!important;
+    margin-top: 0!important;
+    background: none;
+
+    h4 {
+      font-size: 1.15rem;
+    }
+
+    .kbl-text {
+      flex: 0 0 100%;
+      font-size: 95%;
+    }
+  }
+
+  &:hover {
+    border-color: var(--color-primary-very-light);
+
+    .infotainer {
+      background: none;
+    }
+
+    h4 {
+      color: var(--color-primary);
+    }
+  }
+}
+
+// ---------- News ----------
+.news-itemFirst, .news-itemSecond {
+  border-color: $line;
+
+  &:hover {
+    background: #efeceb!important;
+  }
+
+  .date {
+    font-size: 92%;
+    font-weight: 400;
+    color: var(--color-text-ghost);
+  }
+
+  // larger, square pictures
+  .row {
+    flex-wrap: nowrap;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .col.my-auto {
+    flex: 0 0 88px;
+    margin-top: 6px!important;
+
+    img {
+      width: 68px;
+      height: 68px;
+      object-fit: cover;
+      border: 1px solid $line;
+      background: #fff;
+    }
+  }
+
+  .col-10 {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+.news-itemSecond {
+  background: #f5f5f4!important;
+}
+
+// ---------- Tools ----------
+$tool-tints: (
+  "hpi": (#f2f6fb, #dbe5f1, #1d5fa8),
+  "cellularloc": (#fbf3f4, #efdce0, #b01241),
+  "db": (#f2f8f4, #d9eadf, #1b7a4b),
+  "metagenomics": (#f7f4fb, #e5ddf0, #7247ad),
+  "ngsPack": (#f1f7f8, #d6e8ea, #0b7285),
+  "rgenes": (#fcf6f0, #f0e0d1, #b4500a),
+  "descriptors": (#fbf3f8, #eedce7, #a3307a),
+  "bionrg": (#f7f8f0, #e4e8d2, #5c7010),
+  "disease": (#f9f6f2, #e9e0d6, #7d5230)
+);
+
+@each $name, $tint in $tool-tints {
+  .tool-section-#{$name} {
+    .tool-card-section {
+      background: nth($tint, 1);
+      border: 1px solid nth($tint, 2);
+    }
+
+    .kbl-heading {
+      @include side-title(nth($tint, 3));
+    }
+  }
+}
+
+.kbl-tool-card {
+  @include panel;
+
+  &:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .08);
+  }
+}
+
+// ---------- Footer ----------
+.site-footer {
+  background: #f3f6fa;
+  border-top: 3px solid $navy;
+  color: $navy-text;
+
+  h5 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem!important;
+    font-weight: var(--font-weight-heavy);
+    text-transform: none!important;
+    color: $navy;
+  }
+
+  .footer-link {
+    color: $navy-text!important;
+
+    &:hover {
+      color: $navy!important;
+    }
+  }
+
+  .footer-date {
+    color: $navy-soft;
+  }
+}
+
+.footer-strip {
+  background: $navy;
+  color: rgba(255, 255, 255, .8);
+
+  .footer-link, .footer-link:hover {
+    color: #fff!important;
+  }
+}
+
+// ---------- Phones ----------
+@media (max-width: 575px) {
+  .kbl-conf-card {
+    .col-auto {
+      width: 100%;
+    }
+
+    .conf-card-img {
+      width: 100%;
+      height: 110px;
+      min-height: 0;
+    }
+
+    .year-banner {
+      top: 36%;
+    }
+
+    .year-banner.date {
+      top: 70%;
+    }
+  }
+}

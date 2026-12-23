@@ -1,0 +1,25 @@
+.site-footer {
+  border-top: 1px solid var(--color-border-gray);
+  background: #f8f9fa;
+  color: var(--color-text-main);
+
+  .footer-link {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .footer-date {
+    font-size: 90%;
+    color: var(--color-text-ghost);
+  }
+}
+
+// Keeps the last line clear of the fixed phone menu
+@media (max-width: 991px) {
+  .site-footer .footer-strip {
+    padding-bottom: 85px;
+  }
+}

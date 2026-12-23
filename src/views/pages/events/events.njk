@@ -18,7 +18,7 @@
       {% from './_functions.njk' import selector, activeCheck,eventsGenerator %}
       {% from './data.njk' import events2026,events2025,events2022,events2021,events2020,events2019,events2018,events2013%}
      
-      <section class="row justify-content-center my-5">
+      <section class="row justify-content-center my-5 events-years">
         {{ selector("2026", routerEventsYearRange) }}
         {{ selector("2025", routerEventsYearRange) }}
         {{ selector("2022", routerEventsYearRange) }}

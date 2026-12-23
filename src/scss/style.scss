@@ -4,6 +4,8 @@
 @import './export-kbl';
 @import './animations/export';
 @import './export-components';
+@import './components/footer';
+@import './components/tool-category';
 @import './export-pages';
 @import './pages/importer';
 @import './default/export';
@@ -311,3 +313,6 @@ footer {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-primary-dark);
 }
+
+// Look borrowed from the version 2 site. Keep last; remove this line to switch it off.
+@import './components/v2-look';
