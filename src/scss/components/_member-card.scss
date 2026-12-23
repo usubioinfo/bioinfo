@@ -164,6 +164,26 @@
   line-height: 1.5;
 }
 
+// Where an alumnus works now
+.kbl-member-now {
+  margin-top: 8px;
+  padding-left: 10px;
+  border-left: 3px solid var(--color-primary);
+  color: var(--color-text-main);
+  font-size: 92%;
+  line-height: 1.45;
+
+  b {
+    font-weight: var(--font-weight-heavy);
+  }
+}
+
+.kbl-member-now-label {
+  color: var(--color-primary);
+  font-size: 85%;
+  font-weight: var(--font-weight-heavy);
+}
+
 // Sits above the clickable card, so the icons open their own links
 .kbl-member-links {
   position: relative;

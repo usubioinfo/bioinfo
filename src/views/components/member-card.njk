@@ -15,10 +15,15 @@
         <button type="button" class="stretched-link" data-bs-toggle="modal" data-bs-target="#{{ person.modifier }}Modal">{{ person.name }}</button>
       </h3>
       <div class="kbl-member-role">{{ parts[0] }}</div>
-      {% if job.length > 1 %}
-        <div class="kbl-member-detail">{{ job[0] }} · <b>{{ job[1] }}</b></div>
-      {% elif parts[1] %}
+      {% if parts[1] %}
         <div class="kbl-member-detail">{{ departments[parts[1]] or parts[1] }}</div>
+      {% endif %}
+      {% if job.length %}
+        <div class="kbl-member-now">
+          <div class="kbl-member-now-label">Current position</div>
+          <div><b>{{ job[0] }}</b></div>
+          {% if job[1] %}<div>{{ job[1] }}</div>{% endif %}
+        </div>
       {% endif %}
       <div class="kbl-member-links">
         {% for media in person.social %}{{ socialSet(media) }}{% endfor %}
