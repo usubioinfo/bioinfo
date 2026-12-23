@@ -1,0 +1,208 @@
+.kbl-people-tabs {
+  display: flex;
+  justify-content: center;
+  margin: 28px 0;
+  border-bottom: 1px solid #e2e2e2;
+
+  a {
+    margin: 0 14px -1px;
+    padding: 8px 4px 10px;
+    border-bottom: 3px solid transparent;
+    color: var(--color-text-ghost);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-primary);
+    }
+
+    &.active {
+      border-color: var(--color-primary);
+      color: var(--color-text-main);
+    }
+  }
+}
+
+.kbl-people-divider {
+  display: flex;
+  align-items: center;
+  margin: 40px 0 20px;
+  color: var(--color-secondary);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  &:after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    margin-left: 14px;
+    background: #e2e2e2;
+  }
+}
+
+.kbl-member-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: 32px 20px;
+  align-items: start;
+}
+
+.kbl-member-group {
+  min-width: 0;
+
+  .kbl-member-grid {
+    display: grid;
+    gap: 18px 20px;
+  }
+}
+
+.kbl-member-group-2 {
+  grid-column: span 2;
+
+  .kbl-member-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.kbl-member-group-3 {
+  grid-column: 1 / -1;
+
+  .kbl-member-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.kbl-member-title {
+  margin-bottom: 16px;
+  border-bottom: 1px solid #e2e2e2;
+  font-size: 1.2rem;
+  font-weight: var(--font-weight-heavy);
+
+  span {
+    display: inline-block;
+    margin-bottom: -1px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--color-primary);
+  }
+}
+
+.kbl-member {
+  position: relative;
+  display: flex;
+  height: 100%;
+  padding: 12px;
+  border: 1px solid #e2e2e2;
+  border-radius: var(--border-radius);
+  background: #fff;
+  overflow: hidden;
+  transition: var(--time-mid);
+
+  &:hover {
+    border-color: var(--color-primary-very-light);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .07);
+
+    .kbl-member-name button {
+      color: var(--color-primary);
+    }
+  }
+}
+
+.kbl-member-photo {
+  flex: 0 0 125px;
+  height: 160px;
+  margin-right: 16px;
+  border-radius: 6px;
+  background: var(--color-bg-gray);
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+  }
+}
+
+.kbl-member-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.kbl-member-name {
+  margin-bottom: 6px;
+  font-size: 1.1rem;
+
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-main);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: var(--font-weight-heavy);
+    line-height: 1.3;
+    text-align: left;
+    transition: var(--time-mid);
+  }
+}
+
+.kbl-member-role {
+  color: var(--color-secondary);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+}
+
+.kbl-member-detail {
+  color: var(--color-text-ghost);
+  font-size: 92%;
+  line-height: 1.5;
+}
+
+// Sits above the clickable card, so the icons open their own links
+.kbl-member-links {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.kbl-member-motif {
+  position: absolute;
+  right: 6px;
+  bottom: 2px;
+  width: 105px;
+  color: var(--color-primary);
+  opacity: .08;
+  pointer-events: none;
+}
+
+@media (max-width: 1199px) {
+  .kbl-member-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kbl-member-group-3 .kbl-member-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .kbl-member-groups {
+    display: block;
+  }
+
+  .kbl-member-group {
+    margin-bottom: 28px;
+
+    .kbl-member-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

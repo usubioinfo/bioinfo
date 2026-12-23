@@ -13,44 +13,14 @@
   {% from "components/breadcrumb.njk" import breadcrumb %}
   {{ breadcrumb([{name: 'Home', link: '/'}, {name: 'People', link: '/people'}, {name: 'Alumni', link: '/people/alumni'}]) }}
 
-<article class="container mt-3">
+<article class="container mt-3 people-page">
 
-  {% from "components/person-card.njk" import personCardModal %}
-  {% from "../people-data.njk" import alumni %}
+  {% from "components/member-card.njk" import memberGroups, peopleTabs %}
+  {% from "../people-data.njk" import alumniGroups %}
 
-  <div class="row">
-    <div class="col-12">
-      <div class="kbl-header-bar text-center py-2">
-        <h4 class="kbl-heading my-auto">Alumni (Utah State University)</h4>
-      </div>
-    </div>
-  </div>
+  {{ peopleTabs("alumni") }}
+  {{ memberGroups(alumniGroups) }}
 
-  <div class="row mt-3">
-    {% for person in alumni %}
-      <div class="col-md-3 col-sm-6  text-center">
-        {{ personCardModal(person) }}
-      </div>
-    {% endfor %}
-  </div>
-
-<!--
-  <div class="row">
-    <div class="col-12">
-      <div class="kbl-header-bar text-center py-2">
-        <h4 class="kbl-heading my-auto">Alumni (Oklahoma State University)</h4>
-      </div>
-    </div>
-  </div>
-
-  <div class="row mt-3">
-    {% for person in alumni %}
-      <div class="col-md-3 col-sm-6  text-center">
-        {{ personCardModal(person) }}
-      </div>
-    {% endfor %}
-  </div>
--->
 </article>
 
   {% include "universal/_footer.njk" %}

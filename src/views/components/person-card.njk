@@ -38,6 +38,10 @@
     </div>
   </div>
 
+  {{ personModal(person) }}
+{% endmacro %}
+
+{% macro personModal(person) %}
   <div class="modal fade" id="{{ person.modifier }}Modal" tabindex="-1">
     <div class="modal-dialog modal-lg">
       <div class="modal-content">
@@ -65,6 +69,9 @@
 
           <section class="row mb-3 mt-2">
             <div class="col text-start">
+              {% if person.position %}
+              <div><span class="modal-pre-email">Current Position: </span><span class="modal-email">{{ person.position }}</span></div>
+              {% endif %}
               <span class="modal-pre-email">Email: </span><span class="modal-email">{{ person.email }}</span>
             </div>
           </section>

@@ -13,62 +13,14 @@
   {% from "components/breadcrumb.njk" import breadcrumb %}
   {{ breadcrumb([{name: 'Home', link: '/'}, {name: 'People', link: '/people'}, {name: 'Our Team', link: '/people/our-team'}]) }}
 
-  <article class="container">
+  <article class="container people-page">
     {% include "../_new-rakesh.njk" %}
 
-    {% from "components/person-card.njk" import personCardModal %}
-    {% from "../people-data.njk" import bioinfoStaff, gradStudents, undergradStudents %}
+    {% from "components/member-card.njk" import memberGroups, peopleTabs %}
+    {% from "../people-data.njk" import currentGroups %}
 
-    <div class="row">
-      <div class="col-12">
-        <div class="kbl-header-bar text-center py-2">
-          <h4 class="kbl-heading my-auto">Graduate</h4>
-        </div>
-      </div>
-    </div>
-
-    <div class="row mt-3 justify-content-center">
-      {% for person in gradStudents %}
-        <div class="col-md-3 col-sm-6 text-center">
-          {{ personCardModal(person) }}
-        </div>
-      {% endfor %}
-    </div>
-    
-    {% if false %}
-    <div class="row">
-      <div class="col-12">
-        <div class="kbl-header-bar text-center py-2">
-          <h4 class="kbl-heading my-auto">Undergraduate</h4>
-        </div>
-      </div>
-    </div>
-
-    <div class="row mt-3 justify-content-center">
-      {% for person in undergradStudents %}
-        <div class="col-md-3 col-sm-6 text-center">
-          {{ personCardModal(person) }}
-        </div>
-      {% endfor %}
-    </div>
-    {% endif %}
-
-    <div class="row">
-      <div class="col-12">
-        <div class="kbl-header-bar text-center py-2">
-          <h4 class="kbl-heading my-auto">Bioinformatics Staff</h4>
-        </div>
-      </div>
-    </div>
-
-    <div class="row mt-3 justify-content-center">
-      {% for person in bioinfoStaff %}
-        <div class="col-md-3 col-sm-6 text-center">
-          {{ personCardModal(person) }}
-        </div>
-      {% endfor %}
-    </div>
-
+    {{ peopleTabs("team") }}
+    {{ memberGroups(currentGroups) }}
   </article>
 
   {% include "universal/_footer.njk" %}

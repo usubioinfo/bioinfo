@@ -14,78 +14,17 @@
   {% from "components/breadcrumb.njk" import breadcrumb %}
   {{ breadcrumb([{name: 'Home', link: '/'}, {name: 'People', link: '/people'}]) }}
 
-  <article class="container">
+  <article class="container people-page">
     {% include "./_new-rakesh.njk" %}
 
-    {% from "components/person-card.njk" import personCardModal %}
-    {% from "./people-data.njk" import bioinfoStaff, gradStudents, undergradStudents, alumni %}
+    {% from "components/member-card.njk" import memberGroups, peopleTabs %}
+    {% from "./people-data.njk" import currentGroups, alumniGroups %}
 
-    <div class="row">
-      <div class="col-12">
-        <div class="kbl-header-bar text-center py-2">
-          <h4 class="kbl-heading my-auto">Graduate</h4>
-        </div>
-      </div>
-    </div>
+    {{ peopleTabs("all") }}
+    {{ memberGroups(currentGroups) }}
 
-    <div class="row mt-3 justify-content-center">
-      {% for person in gradStudents %}
-        <div class="col-xl-3 col-md-4 col-sm-6 col-11 text-center">
-          {{ personCardModal(person) | safe }}
-        </div>
-      {% endfor %}
-    </div>
-   
-    {% if false %}
-    <div class="row">
-      <div class="col-12">
-        <div class="kbl-header-bar text-center py-2">
-          <h4 class="kbl-heading my-auto">Undergraduate</h4>
-        </div>
-      </div>
-    </div>
-
-    <div class="row mt-3 justify-content-center">
-      {% for person in undergradStudents %}
-        <div class="col-xl-3 col-md-4 col-sm-6 col-11 text-center">
-          {{ personCardModal(person) | safe }}
-        </div>
-      {% endfor %}
-    </div>
-    {% endif %}
-
-    <div class="row">
-      <div class="col-12">
-        <div class="kbl-header-bar text-center py-2">
-          <h4 class="kbl-heading my-auto">Bioinformatics Staff</h4>
-        </div>
-      </div>
-    </div>
-
-    <div class="row mt-3 justify-content-center">
-      {% for person in bioinfoStaff %}
-        <div class="col-xl-3 col-md-4 col-sm-6 col-11 text-center">
-          {{ personCardModal(person) | safe }}
-        </div>
-      {% endfor %}
-    </div>
-
-    <div class="row">
-      <div class="col-12">
-        <div class="kbl-header-bar text-center py-2">
-          <h4 class="kbl-heading my-auto">Alumni</h4>
-        </div>
-      </div>
-    </div>
-
-    <div class="row mt-3 justify-content-center">
-      {% for person in alumni %}
-        <div class="col-xl-3 col-md-4 col-sm-6 col-11 text-center">
-          {{ personCardModal(person) | safe }}
-        </div>
-      {% endfor %}
-    </div>
-
+    <div class="kbl-people-divider">Alumni</div>
+    {{ memberGroups(alumniGroups) }}
   </article>
 
   {% include "universal/_footer.njk" %}
